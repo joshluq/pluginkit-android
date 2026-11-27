@@ -1,0 +1,25 @@
+{
+  "ecosystem-health-gate": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "python ../scripts/hooks/session_start_hook.py",
+        "timeout": 15
+      }
+    ]
+  },
+  "handoff-validator-gate": {
+    "PreToolUse": [
+      {
+        "matcher": "write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python ../scripts/hooks/pre_tool_hook.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
