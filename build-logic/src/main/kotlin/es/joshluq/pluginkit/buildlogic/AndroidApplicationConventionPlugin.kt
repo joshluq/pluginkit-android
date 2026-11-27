@@ -30,8 +30,13 @@ class AndroidApplicationConventionPlugin : Plugin<Project> {
                 apply("com.android.application")
             }
 
+            val sdkVersion = getCompileSdkVersion()
             extensions.configure<ApplicationExtension> {
-                compileSdk = getIntVersion("android-compileSdk", 37)
+                compileSdk {
+                    version = release(sdkVersion.major) {
+                        sdkVersion.minor?.let { minorApiLevel = it }
+                    }
+                }
                 defaultConfig {
                     minSdk = getIntVersion("android-minSdk", 24)
                     targetSdk = getIntVersion("android-targetSdk", 37)

@@ -26,7 +26,7 @@ class FormattingConventionPlugin : Plugin<Project> {
 
             extensions.configure<SpotlessExtension> {
                 kotlin {
-                    target("**/*.kt")
+                    target("src/**/*.kt")
                     targetExclude("**/build/**/*.kt")
                     ktlint()
                     suppressLintsFor {
