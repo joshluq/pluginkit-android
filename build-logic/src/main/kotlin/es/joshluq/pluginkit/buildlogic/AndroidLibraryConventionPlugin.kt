@@ -30,8 +30,13 @@ class AndroidLibraryConventionPlugin : Plugin<Project> {
                 apply("com.android.library")
             }
 
+            val sdkVersion = getCompileSdkVersion()
             extensions.configure<LibraryExtension> {
-                compileSdk = getIntVersion("android-compileSdk", 37)
+                compileSdk {
+                    version = release(sdkVersion.major) {
+                        sdkVersion.minor?.let { minorApiLevel = it }
+                    }
+                }
                 defaultConfig {
                     minSdk = getIntVersion("android-minSdk", 24)
                     consumerProguardFiles("consumer-rules.pro")
