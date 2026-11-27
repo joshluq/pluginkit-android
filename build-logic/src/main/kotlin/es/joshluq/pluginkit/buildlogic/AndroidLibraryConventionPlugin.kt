@@ -18,7 +18,7 @@ import org.jetbrains.kotlin.gradle.dsl.KotlinAndroidProjectExtension
  *
  * Sets up:
  * - SDK versions (compileSdk, minSdk).
- * - Compilation options (Java 11).
+ * - Compilation options (Java 17).
  * - Consumer proguard rules.
  * - Core Android dependencies (core-ktx, lifecycle-runtime-ktx).
  */

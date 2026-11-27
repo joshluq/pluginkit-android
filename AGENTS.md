@@ -30,6 +30,10 @@ The project provides the following convention plugins:
 | `pluginkit.quality` | Static analysis & code coverage. | Detekt, SonarQube, Kover (via `pluginkitQuality`) |
 | `pluginkit.android.publishing` | Maven publication for Android libraries. | Configurable via `androidPublishing` extension |
 | `pluginkit.android.work` | WorkManager configuration. | WorkManager Runtime, Hilt Work, KSP |
+| `pluginkit.android.datastore` | Local key-value persistence with DataStore. | `androidx-datastore-preferences` |
+| `pluginkit.android.security` | Cryptographic & biometric security setup. | `tink-android`, `androidx-biometric` |
+| `pluginkit.android.baselineprofile` | Baseline Profile generation & consumption. | `androidx.baselineprofile` |
+| `pluginkit.build.analysis` | Autonomous dependency graph analysis. | `com.autonomousapps.dependency-analysis` |
 
 ## Project Structure
 * **`build-logic/`**: Included build (`includeBuild`) containing the convention plugins source code (Composite Build).

@@ -36,6 +36,10 @@ The project provides the following convention plugins:
 | `pluginkit.android.publishing` | Maven publication for Android libraries. | Configurable via `androidPublishing` extension |
 | `pluginkit.android.work` | WorkManager configuration. | WorkManager Runtime, Hilt Work, KSP |
 | `pluginkit.android.room` | Local persistence with Room. | KSP, Room Runtime, Room KTX, Room Compiler |
+| `pluginkit.android.datastore` | Local key-value persistence with DataStore. | `androidx-datastore-preferences` |
+| `pluginkit.android.security` | Cryptographic & biometric security setup. | `tink-android`, `androidx-biometric` |
+| `pluginkit.android.baselineprofile` | Baseline Profile generation & consumption. | `androidx.baselineprofile` |
+| `pluginkit.build.analysis` | Autonomous dependency graph analysis. | `com.autonomousapps.dependency-analysis` |
 
 > 💡 **Upcoming Plugins in Development**: Check our [**Plugin Evolution Roadmap**](docs/ROADMAP_PLUGINS.md) for planned additions like Baseline Profiles, Screenshot Testing, Compose Metrics, DataStore, and Security.
 

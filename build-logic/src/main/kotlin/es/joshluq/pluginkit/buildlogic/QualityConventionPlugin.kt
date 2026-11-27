@@ -44,13 +44,13 @@ class QualityConventionPlugin : Plugin<Project> {
             pluginManager.apply("org.jetbrains.kotlinx.kover")
 
             extensions.configure<DetektExtension> {
-                toolVersion = "1.23.8"
-                source.setFrom(files("src/main/java", "src/main/kotlin").filter { it.exists() })
-                config.setFrom(files("${project.rootDir}/config/detekt/detekt.yml"))
+                toolVersion = libs.findVersion("detektVersion").get().requiredVersion
+                source.setFrom(files("src/main/java", "src/main/kotlin"))
+                config.setFrom(rootProject.layout.projectDirectory.file("config/detekt/detekt.yml"))
                 buildUponDefaultConfig = true
                 allRules = false
                 autoCorrect = true
-                val baselineFile = file("$projectDir/config/baseline.xml")
+                val baselineFile = layout.projectDirectory.file("config/baseline.xml").asFile
                 if (baselineFile.exists()) {
                     baseline = baselineFile
                 }
