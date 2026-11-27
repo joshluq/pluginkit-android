@@ -7,6 +7,7 @@ import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.dependencies
 import org.gradle.kotlin.dsl.findByType
+import org.jetbrains.kotlin.compose.compiler.gradle.ComposeCompilerGradlePluginExtension
 
 /**
  * Android Compose Convention Plugin.
@@ -25,6 +26,19 @@ class AndroidComposeConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) {
         with(target) {
             pluginManager.apply("org.jetbrains.kotlin.plugin.compose")
+
+            extensions.findByType<ComposeCompilerGradlePluginExtension>()?.apply {
+                val enableMetrics =
+                    providers
+                        .gradleProperty("pluginkit.composeMetrics")
+                        .map(String::toBoolean)
+                        .getOrElse(false)
+                if (enableMetrics) {
+                    val reportsDir = layout.buildDirectory.dir("compose-reports")
+                    reportsDestination.set(reportsDir)
+                    metricsDestination.set(reportsDir)
+                }
+            }
 
             val extension = extensions.findByType<ApplicationExtension>()
                 ?: extensions.findByType<LibraryExtension>()

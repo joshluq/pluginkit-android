@@ -26,13 +26,9 @@ val processCatalogToml = tasks.register<Copy>("processCatalogToml") {
 }
 
 
-tasks.named("generateCatalogAsToml") {
-    dependsOn(processCatalogToml)
-}
-
 catalog {
     versionCatalog {
-        from(files(processedTomlFile))
+        from(files(processedTomlFile) { builtBy(processCatalogToml) })
     }
 }
 

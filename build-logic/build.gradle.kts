@@ -29,6 +29,8 @@ dependencies {
     implementation(dependencies.create("androidx.room:room-gradle-plugin:${libsCatalog.findVersion("room").get().requiredVersion}"))
     implementation(dependencies.create("com.diffplug.spotless:spotless-plugin-gradle:${libsCatalog.findVersion("spotless").get().requiredVersion}"))
     implementation(dependencies.create("com.google.devtools.ksp:com.google.devtools.ksp.gradle.plugin:${libsCatalog.findVersion("ksp").get().requiredVersion}"))
+    implementation(dependencies.create("androidx.baselineprofile:androidx.baselineprofile.gradle.plugin:${libsCatalog.findVersion("baselineProfile").get().requiredVersion}"))
+    implementation(dependencies.create("com.autonomousapps.dependency-analysis:com.autonomousapps.dependency-analysis.gradle.plugin:${libsCatalog.findVersion("dependencyAnalysis").get().requiredVersion}"))
 }
 
 
@@ -98,6 +100,22 @@ gradlePlugin {
         register("androidWork") {
             id = "pluginkit.android.work"
             implementationClass = "es.joshluq.pluginkit.buildlogic.AndroidWorkConventionPlugin"
+        }
+        register("androidDataStore") {
+            id = "pluginkit.android.datastore"
+            implementationClass = "es.joshluq.pluginkit.buildlogic.AndroidDataStoreConventionPlugin"
+        }
+        register("androidSecurity") {
+            id = "pluginkit.android.security"
+            implementationClass = "es.joshluq.pluginkit.buildlogic.AndroidSecurityConventionPlugin"
+        }
+        register("androidBaselineProfile") {
+            id = "pluginkit.android.baselineprofile"
+            implementationClass = "es.joshluq.pluginkit.buildlogic.AndroidBaselineProfileConventionPlugin"
+        }
+        register("buildAnalysis") {
+            id = "pluginkit.build.analysis"
+            implementationClass = "es.joshluq.pluginkit.buildlogic.BuildAnalysisConventionPlugin"
         }
     }
 }
