@@ -32,6 +32,10 @@ catalog {
     }
 }
 
+tasks.named("generateCatalogAsToml") {
+    dependsOn(processCatalogToml)
+}
+
 
 
 
