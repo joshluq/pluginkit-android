@@ -1,0 +1,83 @@
+# models.yaml — Role-Based Model Routing, Native Antigravity Tiers & FinOps Configuration
+# Aligned with Gemini 4 model family and Antigravity subagent / run_workflow semantic tiers.
+
+version: "3.0.0"
+
+pricing_per_million:
+  frontier_reasoning:
+    input: 4.50
+    cache_read: 1.125
+    output: 14.00
+  frontier_coding:
+    input: 1.25
+    cache_read: 0.3125
+    output: 5.00
+  mid_reasoning:
+    input: 1.00
+    cache_read: 0.25
+    output: 4.00
+  lightweight_flash:
+    input: 0.10
+    cache_read: 0.025
+    output: 0.40
+
+roles:
+  product_owner:
+    tier: frontier_reasoning
+    agy_model_tier: "pro"
+    subagent_type: "product-owner"
+    preferred_models:
+      - "gemini-4-pro"
+      - "gemini-4-carbon"
+    reasoning_effort: "medium"
+    rationale: "Resolves requirement ambiguity, business rules (BR-xx), and strict Given/When/Then ACs."
+
+  solutions_architect:
+    tier: frontier_reasoning
+    agy_model_tier: "pro"
+    subagent_type: "solutions-architect"
+    preferred_models:
+      - "gemini-4-pro"
+      - "gemini-4-carbon"
+    reasoning_effort: "high"
+    rationale: "Macro-architecture and immutable cross-platform contracts across Mobile, Backend, and Web."
+
+  software_architect:
+    tier: frontier_reasoning
+    agy_model_tier: "pro"
+    subagent_type: "mobile-architect"
+    preferred_models:
+      - "gemini-4-pro"
+      - "gemini-4-carbon"
+    reasoning_effort: "high"
+    rationale: "Defines immutable state models, RLS/DTO schemas, and strict module boundaries."
+
+  senior_developer:
+    tier: frontier_coding
+    agy_model_tier: "flash"
+    subagent_type: "senior-android-developer"
+    preferred_models:
+      - "gemini-4-flash"
+      - "gemini-4-carbon"
+    reasoning_effort: "medium"
+    rationale: "Translates approved COMP-SPEC contracts into idiomatic production code and unit tests."
+
+  qa_testing_engineer:
+    tier: mid_reasoning
+    agy_model_tier: "flash"
+    subagent_type: "android-qa-engineer"
+    preferred_models:
+      - "gemini-4-flash"
+      - "gemini-4-pro"
+    reasoning_effort: "medium"
+    rationale: "Independently verifies 100% AC-xx coverage, UI/RLS invariants, and deterministic defect routing."
+
+  workers:
+    tier: lightweight_flash
+    agy_model_tier: "flash_lite"
+    subagent_type: "research"
+    preferred_models:
+      - "gemini-4-flash-lite"
+      - "gemini-4-flash"
+    reasoning_effort: "low"
+    rationale: "High-fan-out parallel tasks: skill/file audits, test scaffolding, lint/logcat triage, and formatting."
